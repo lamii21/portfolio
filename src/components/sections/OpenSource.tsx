@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, GitFork, Star, ExternalLink } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { staggerContainer, staggerChild, wipeIn, fadeUp, viewport } from "@/lib/motion";
 import { siteConfig } from "@/data/site";
@@ -11,51 +11,65 @@ const CONTRIBUTION_GRID =
   "https://raw.githubusercontent.com/lamii21/lamii21/output/snake-dark.svg";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Honest framing: all 6 project repos are public on GitHub.
+// Honest framing: every project shown here links to its own public repo.
 // This section is about the code being accessible, not about OSS maintenance.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const REPOS = [
   {
-    name: "HandyMath",
-    description: "Full-stack math education platform. Django REST, React, PostgreSQL.",
-    stack: ["Django", "React", "PostgreSQL"],
-    href: "https://github.com/lamii21/HandyMath",
+    name: "Industrial Vision AI",
+    description: "Steel-defect classification. CNN, ResNet50, MobileNetV2, Grad-CAM. 26 ms per image on CPU.",
+    stack: ["TensorFlow", "FastAPI", "React"],
+    href: "https://github.com/lamii21/Industrial-Vision-AI",
     highlight: true,
   },
   {
+    name: "MeowVerse AI",
+    description: "Explainable vision platform. FAISS similarity search, Grad-CAM from scratch. 650 tests.",
+    stack: ["Next.js", "FastAPI", "PostgreSQL"],
+    href: "https://github.com/lamii21/MEOWVERSE-AI-",
+    highlight: false,
+  },
+  {
+    name: "MindTrace",
+    description: "Auditable AI decision twin. The LLM extracts and explains. It never decides.",
+    stack: ["Python", "LLMs", "Event sourcing"],
+    href: "https://github.com/lamii21/Mindtrace---AI-Decision-Twin",
+    highlight: false,
+  },
+  {
     name: "FlowForge ETL",
-    description: "Automated industrial data pipeline. Ingest → transform → expose via FastAPI.",
+    description: "BOM automation built at Yazaki. Weekly cycle from 8 hours to under 4 minutes.",
     stack: ["Python", "Pandas", "FastAPI"],
     href: "https://github.com/lamii21/FlowForge-ETL",
     highlight: false,
   },
   {
-    name: "FinTech Predict",
-    description: "LSTM forecasting model with a full preprocessing pipeline. Keras + Scikit-learn.",
-    stack: ["TensorFlow", "Keras", "Scikit-learn"],
-    href: siteConfig.links.github,
+    name: "Big Data Multi-Tenant",
+    description: "Bronze, Silver, Gold lakehouse. Kafka streaming into Spark and Delta Lake.",
+    stack: ["Spark", "Kafka", "Delta Lake"],
+    href: "https://github.com/lamii21/Big-Data-multi-tenant-",
     highlight: false,
   },
   {
-    name: "Darlbanat",
+    name: "HandyMath",
+    description: "Full-stack math education platform. Django REST, React, PostgreSQL.",
+    stack: ["Django", "React", "PostgreSQL"],
+    href: "https://github.com/lamii21/HandyMath",
+    highlight: false,
+  },
+  {
+    name: "HijabShop",
+    description: "Full-stack e-commerce. JWT auth, orders, recommendations, admin dashboard.",
+    stack: ["Spring Boot", "MySQL", "React"],
+    href: "https://github.com/lamii21/HijabiShop",
+    highlight: false,
+  },
+  {
+    name: "Riad Lbanat",
     description: "Restaurant management system for a real client. ASP.NET Core, SQL Server.",
     stack: ["C#", "ASP.NET", "SQL Server"],
-    href: siteConfig.links.github,
-    highlight: false,
-  },
-  {
-    name: "Nacim²",
-    description: "Real-estate listing platform. Next.js SSR + Prisma + PostgreSQL.",
-    stack: ["Next.js", "Prisma", "TypeScript"],
-    href: siteConfig.links.github,
-    highlight: false,
-  },
-  {
-    name: "Yazaki BOM Automation",
-    description: "Python BOM parser. Domain knowledge first — automation second.",
-    stack: ["Python", "openpyxl", "Pandas"],
-    href: siteConfig.links.github,
+    href: "https://github.com/lamii21/Riad-lbanat",
     highlight: false,
   },
 ] as const;
@@ -125,15 +139,15 @@ export function OpenSource() {
                 className="font-serif italic leading-relaxed mb-8"
                 style={{ fontSize: "clamp(1.1rem, 2vw, 1.5rem)", color: "#E8E4DE", lineHeight: 1.42 }}
               >
-                Six project repositories are public. The code is readable.
+                Every project repository is public. The code is readable.
               </p>
 
               <p
                 className="font-light leading-[1.78] mb-10"
                 style={{ fontSize: "0.875rem", color: "#7A7068" }}
               >
-                I don't have contributions to external open-source projects yet.
-                What I do have is six public repositories where anyone can read the schema,
+                I don&apos;t have contributions to external open-source projects yet.
+                What I do have is public repositories where anyone can read the schema,
                 the API layer, and the architecture decisions — and see exactly how I build.
               </p>
             </motion.div>
