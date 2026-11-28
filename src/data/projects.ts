@@ -1449,7 +1449,7 @@ export const projects: Project[] = [
     outcome:
       "Delivered at the end of my internship at YZY DigiTech Technologies. OrderHub centralises orders from multiple e-commerce stores, automates ingestion via Google Apps Script and webhooks, and exposes a unified dashboard backed by Supabase.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Express.js", "Google Apps Script"],
-    repo: null, // client project — no public repository
+    repo: "https://github.com/lamii21/OrderHub",
     demo: null,
     metrics: "Multi-store · Google Sheets sync · Delivered at YZY DigiTech",
     problem:
