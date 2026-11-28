@@ -3,8 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Github, GitFork, Star, ExternalLink } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { staggerContainer, staggerChild, wipeIn, viewport } from "@/lib/motion";
+import { staggerContainer, staggerChild, wipeIn, fadeUp, viewport } from "@/lib/motion";
 import { siteConfig } from "@/data/site";
+
+// Generated every day by the GitHub Action in github.com/lamii21/lamii21
+const CONTRIBUTION_GRID =
+  "https://raw.githubusercontent.com/lamii21/lamii21/output/snake-dark.svg";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Honest framing: all 6 project repos are public on GitHub.
@@ -225,6 +229,47 @@ export function OpenSource() {
           </motion.div>
 
         </div>
+
+        {/* Contribution grid — regenerated daily by the lamii21/lamii21 profile repo */}
+        <motion.a
+          href={siteConfig.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View contribution activity on GitHub"
+          className="group mt-16 lg:mt-20 block rounded-2xl border p-5 sm:p-7 transition-colors duration-300"
+          style={{ background: "rgba(26,22,16,0.8)", borderColor: "rgba(201,127,137,0.08)" }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          whileHover={reduced ? {} : { borderColor: "rgba(201,127,137,0.3)" }}
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+            <p
+              className="font-serif italic"
+              style={{ fontSize: "clamp(1rem, 1.6vw, 1.25rem)", color: "#E8E4DE" }}
+            >
+              A year of commits.
+            </p>
+            <span
+              className="font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-200 group-hover:text-[#C97F89]"
+              style={{ color: "#7A7068" }}
+            >
+              Contribution activity · updated daily
+              <ExternalLink size={11} className="inline ml-1.5 -mt-0.5" />
+            </span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- remote animated SVG, must not be optimized */}
+          <img
+            src={CONTRIBUTION_GRID}
+            alt="GitHub contribution grid for lamii21, drawn in old rose"
+            width={880}
+            height={192}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto"
+          />
+        </motion.a>
       </div>
     </section>
   );
