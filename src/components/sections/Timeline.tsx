@@ -66,14 +66,6 @@ const EVENTS = [
   },
   {
     year: "2024",
-    label: "Nacim² — Freelance",
-    title: "Real estate platform, independently built.",
-    body: "Freelance project for a family real-estate business. Replaced static HTML listings with a dynamic, searchable Next.js platform — server-side rendering for SEO, client-side filtering over properties, URL-reflected filter state.",
-    tag: "Project",
-    accent: false,
-  },
-  {
-    year: "2024",
     label: "EduAction",
     title: "Solidarity tutoring, built.",
     body: "Founded EduAction at EMSI — a community initiative connecting students who need academic support with peers who can provide it. Built to make tutoring accessible inside the school.",
@@ -95,6 +87,14 @@ const EVENTS = [
     body: "First engineering internship at Yazaki Morocco, Kénitra — July–August 2025. Built FlowForge ETL: a Python automation pipeline (FastAPI + React) for BOM data processing — reducing the weekly manual cycle from 8 hours to under 4 minutes. Domain knowledge before any code.",
     tag: "Experience",
     accent: true,
+  },
+  {
+    year: "2025",
+    label: "Annassim2 — Freelance",
+    title: "One client, two platforms.",
+    body: "Freelance work for Annassim2, June 2025 to September 2026. An HR platform (Spring Boot, Next.js, PostgreSQL) for recruiting, leave requests and employee reviews, with JWT-secured APIs and approval workflows. And a real-estate site that replaced static HTML listings with a searchable Next.js platform: server-side rendering for SEO, URL-reflected filters.",
+    tag: "Experience",
+    accent: false,
   },
   {
     year: "2026",
