@@ -367,14 +367,14 @@ export const projects: Project[] = [
     id: "smart-rh",
     title: "Smart RH",
     category: "SaaS · HR Management · AI",
-    year: "2025",
+    year: "2026",
     featured: false,
     system:
-      "Final-year engineering project. A SaaS HR management platform with AI-assisted recruitment scoring, employee dashboards, leave management, and automated HR workflows. Multi-tenant: each client company's data is isolated at the database level.",
+      "End-of-year engineering project (PFA), built in a team of two for Annassim, a land-development company where I was already working freelance. A SaaS HR management platform with AI-assisted recruitment scoring, employee dashboards, leave management, and automated HR workflows. Multi-tenant: each client company's data is isolated at the database level.",
     seam:
-      "Designed the full SaaS architecture — data isolation, role-based access, AI analysis, and dashboard — as one integrated system. The AI scoring module needed the employee data model to be designed for analysis from the start.",
+      "Designed with my teammate the full SaaS architecture — data isolation, role-based access, AI analysis, and dashboard — as one integrated system. The AI scoring module needed the employee data model to be designed for analysis from the start.",
     outcome:
-      "A deployed multi-tenant SaaS HR platform with AI-powered recruitment, employee management, leave workflows, and HR analytics dashboards. Delivered as the final-year engineering project.",
+      "A deployed multi-tenant SaaS HR platform with AI-powered recruitment, employee management, leave workflows, and HR analytics dashboards. Defended in June 2026 as our end-of-year project (PFA).",
     tech: ["Next.js", "TypeScript", "Spring Boot", "Java", "PostgreSQL", "AI", "Tailwind CSS"],
     repo: "https://github.com/lamii21/RH",
     demo: null,

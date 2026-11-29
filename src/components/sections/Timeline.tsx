@@ -91,8 +91,8 @@ const EVENTS = [
   {
     year: "2025",
     label: "Annassim2 — Freelance",
-    title: "One client, two platforms.",
-    body: "Freelance work for Annassim2, June 2025 to September 2026. An HR platform (Spring Boot, Next.js, PostgreSQL) for recruiting, leave requests and employee reviews, with JWT-secured APIs and approval workflows. And a real-estate site that replaced static HTML listings with a searchable Next.js platform: server-side rendering for SEO, URL-reflected filters.",
+    title: "A website, then an HR platform.",
+    body: "Freelance work for Annassim2, a land-development company: a real-estate site that replaced static HTML listings with a searchable Next.js platform (server-side rendering for SEO, URL-reflected filters). I then proposed an HR platform to the company and built it as my end-of-year project (PFA) in a team of two: ANNASSIM SMART RH (Spring Boot, Next.js, PostgreSQL), defended in June 2026.",
     tag: "Experience",
     accent: false,
   },
