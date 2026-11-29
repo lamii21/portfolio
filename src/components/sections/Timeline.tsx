@@ -100,7 +100,7 @@ const EVENTS = [
     year: "2026",
     label: "Second Internship — Yzy Digital Technologies",
     title: "OrderHub. Delivered.",
-    body: "Full-stack internship at Yzy Digital Technologies — ended September 1, 2026. Built and delivered OrderHub: a SaaS order management platform integrating multiple e-commerce stores via Google Apps Script, webhooks, and Supabase. First production SaaS architecture built and shipped under real business constraints.",
+    body: "Full-stack internship at Yzy Digital Technologies, July to September 2026. Built and delivered OrderHub: a SaaS order management platform integrating multiple e-commerce stores via Google Apps Script, webhooks, and Supabase. First production SaaS architecture built and shipped under real business constraints.",
     tag: "Experience",
     accent: true,
   },
