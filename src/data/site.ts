@@ -20,7 +20,7 @@ export const siteConfig = {
 
   // ── URLs ────────────────────────────────────────────────────────────────────
   /** Update with deployed URL */
-  url: "https://lamiaeeljabri.dev",
+  url: "https://lamiae-eljabri.vercel.app",
   ogImage: "/og-image.jpg",
   resumePath: "/resume.pdf",
 
