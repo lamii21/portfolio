@@ -1439,19 +1439,19 @@ export const projects: Project[] = [
     id: "orderhub",
     title: "OrderHub",
     category: "SaaS · E-commerce · Automation · Full-Stack",
-    year: "2025",
+    year: "2026",
     featured: false,
     status: "complete",
     system:
-      "A SaaS order management platform built during my internship at YZY DigiTech. OrderHub centralises orders from multiple e-commerce stores, automates ingestion via Google Apps Script and webhooks, and exposes a unified dashboard backed by Supabase.",
+      "A SaaS order management platform built during my internship at Yzy Digital Technologies. OrderHub centralises orders from multiple e-commerce stores, automates ingestion via Google Apps Script and webhooks, and exposes a unified dashboard backed by Supabase.",
     seam:
       "Building the full stack as one system: Next.js frontend and API routes, an Express.js webhook layer, the Google Apps Script automation that connects existing Google Sheets workflows to the platform, and Supabase as the persistent store.",
     outcome:
-      "Delivered at the end of my internship at YZY DigiTech Technologies. OrderHub centralises orders from multiple e-commerce stores, automates ingestion via Google Apps Script and webhooks, and exposes a unified dashboard backed by Supabase.",
+      "Delivered at the end of my internship at Yzy Digital Technologies. OrderHub centralises orders from multiple e-commerce stores, automates ingestion via Google Apps Script and webhooks, and exposes a unified dashboard backed by Supabase.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Express.js", "Google Apps Script"],
     repo: "https://github.com/lamii21/OrderHub",
     demo: null,
-    metrics: "Multi-store · Google Sheets sync · Delivered at YZY DigiTech",
+    metrics: "Multi-store · Google Sheets sync · Delivered at Yzy Digital Technologies",
     problem:
       "E-commerce operations generate order data spread across multiple stores and platforms. Teams spend significant time manually extracting, reconciling, and tracking orders — a process that's error-prone and doesn't scale as order volume grows.",
     solution:
@@ -1460,7 +1460,7 @@ export const projects: Project[] = [
       "E-commerce Store → Google Sheets → Google Apps Script → Webhook → OrderHub Backend (Next.js / Express.js) → Supabase → Dashboard",
     caseStudy: {
       context:
-        "Developed during my internship at YZY DigiTech in 2025. The platform addresses a real operational problem: e-commerce teams losing time to manual order reconciliation across multiple stores. The project gave me exposure to real SaaS architecture constraints — multi-store integration, webhook reliability, real-time synchronisation, and the requirements of a tool that production teams depend on.",
+        "Developed during my internship at Yzy Digital Technologies in 2026. The platform addresses a real operational problem: e-commerce teams losing time to manual order reconciliation across multiple stores. The project gave me exposure to real SaaS architecture constraints — multi-store integration, webhook reliability, real-time synchronisation, and the requirements of a tool that production teams depend on.",
       objectives: [
         "Centralise order data from multiple e-commerce stores into a single platform",
         "Automate order ingestion via Google Apps Script and webhooks — zero manual steps in the data flow",
@@ -1482,7 +1482,7 @@ export const projects: Project[] = [
         {
           name: "Google Apps Script",
           reason:
-            "The existing e-commerce workflow at YZY DigiTech is already built around Google Sheets. Apps Script lets the platform integrate with those existing sheets rather than requiring teams to change their workflow — lower adoption friction when the integration meets people where they already are.",
+            "The existing e-commerce workflow at Yzy Digital Technologies is already built around Google Sheets. Apps Script lets the platform integrate with those existing sheets rather than requiring teams to change their workflow — lower adoption friction when the integration meets people where they already are.",
         },
         {
           name: "Express.js",
@@ -1549,7 +1549,7 @@ export const projects: Project[] = [
         {
           milestone: "Production deployment",
           duration: "Upcoming",
-          description: "Final integration testing, deployment, and production handoff to YZY DigiTech.",
+          description: "Final integration testing, deployment, and production handoff to Yzy Digital Technologies.",
         },
       ],
       dbSchema: [

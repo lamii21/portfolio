@@ -31,7 +31,7 @@ export const siteConfig = {
   // ── Social ──────────────────────────────────────────────────────────────────
   links: {
     github: "https://github.com/lamii21",
-    linkedin: "https://www.linkedin.com/in/lamiae-eljabri-42b092254/",
+    linkedin: "https://www.linkedin.com/in/lamiae-eljabri/",
   },
 
   // ── SEO ─────────────────────────────────────────────────────────────────────

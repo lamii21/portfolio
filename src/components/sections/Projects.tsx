@@ -1232,7 +1232,7 @@ function ProjectVisual({ id }: { id: string }) {
           <text x="302" y="44" textAnchor="middle" fontSize="5.5" fill="#D4A76A" fontFamily="monospace">dev</text>
 
           <text x="10" y="140" fontSize="7" fill="var(--txt-subtle)" fontFamily="monospace" opacity="0.6">
-            Multi-store · Real-time sync · YZY DigiTech
+            Multi-store · Real-time sync · Yzy Digital Technologies
           </text>
         </svg>
       </div>
