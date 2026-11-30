@@ -35,8 +35,8 @@ const METRICS = [
   {
     value: "6",
     label: "Projects Shipped",
-    context: "2023 – 2024",
-    detail: "HandyMath, FlowForge, Darlbanat, Nacim², Yazaki automation, FinTech Predict. Each one crossed the full stack: schema, API, interface, deployment.",
+    context: "2023 – 2026",
+    detail: "HandyMath, FlowForge ETL, OrderHub, ANNASSIM SMART RH, MeowVerse, Industrial Vision AI. Each one crossed the full stack: schema, API, interface.",
     accent: false,
   },
   {

@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lamiae El Jabri — Portfolio
 
-## Getting Started
+Personal portfolio of Lamiae El Jabri, Software Engineering student at EMSI Rabat (DDSI, class of 2027), focused on AI-integrated, full-stack products.
 
-First, run the development server:
+**Live site:** https://lamiae-eljabri.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What's inside
+
+The site is a single scrolling page plus one case-study page per project.
+
+| Section | Content |
+| --- | --- |
+| Hero, Story, Timeline | Who I am, how I got here, internships and freelance work |
+| Approach, How I Think, Design Process | How I work across schema, API, model and interface |
+| Projects | Selected work with links to code and detailed case studies (`/work/[slug]`) |
+| Labs | Short technical write-ups: what each project taught me |
+| Open Source | Public repositories and the daily-updated contribution grid |
+| Achievements, Tech Stack, AI, Certifications | Results, tools and current focus |
+| Contact | Email, LinkedIn, GitHub, downloadable resume (`public/resume.pdf`) |
+
+## Stack
+
+- **Next.js 16** (App Router) and **React 19**
+- **TypeScript** and **Tailwind CSS**
+- **Framer Motion** and **GSAP** for motion, **Three.js** for the hero and AI scenes
+- Light and dark themes, reduced-motion support
+- SEO: metadata, Open Graph image, `sitemap.xml` and `robots.txt` generated from `src/data/site.ts`
+
+## Project structure
+
+```
+src/
+├── app/                  # App Router: layout, home page, /work/[slug], sitemap, robots
+├── components/
+│   ├── sections/         # One component per home-page section
+│   ├── work/             # Case-study page components
+│   └── ui/               # Shared UI pieces (text effects, buttons)
+├── data/
+│   ├── site.ts           # Name, links, canonical URL, SEO settings
+│   └── projects.ts       # Projects and case-study content
+└── lib/                  # Motion presets and helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Most content changes only touch `src/data/site.ts` and `src/data/projects.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deployed on **Vercel**. Every push to `main` triggers a new production deployment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The contribution grid in the Open Source section is generated every day by a GitHub Action in [lamii21/lamii21](https://github.com/lamii21/lamii21).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email: lamiaeeljabri00@gmail.com
+- LinkedIn: https://www.linkedin.com/in/lamiae-eljabri
+- GitHub: https://github.com/lamii21

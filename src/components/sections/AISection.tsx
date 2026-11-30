@@ -261,7 +261,7 @@ const FRONTIER = [
 
 const METRICS = [
   { value: "8h → 4min", label: "BOM processing at Yazaki", sub: "per weekly cycle" },
-  { value: "3",         label: "Python projects shipped",  sub: "FlowForge · Yazaki · FinTech" },
+  { value: "3",         label: "AI projects with public code", sub: "Industrial Vision · MeowVerse · MindTrace" },
   { value: "0",         label: "Manual steps",             sub: "in the ETL pipeline" },
 ] as const;
 
