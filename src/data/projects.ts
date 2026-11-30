@@ -1777,7 +1777,7 @@ export const projects: Project[] = [
     outcome:
       "Currently in Phase 0 — architecture and specification. Domain models, MCDA mathematics, confidence formulas, API contracts, security threat modeling, and implementation milestones are documented. Application code is being built.",
     tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Next.js", "TypeScript", "Redis", "Docker", "numpy", "scipy"],
-    repo: "https://github.com/lamii21/Mindtrace---AI-Decision-Twin",
+    repo: "https://github.com/lamii21/mindtrace-ai-decision-twin",
     demo: null,
     metrics: "Architecture phase · MCDA scoring · Deterministic decision engine",
     problem:
@@ -1923,7 +1923,7 @@ export const projects: Project[] = [
     outcome:
       "87.5% top-1 / 98.6% top-3 accuracy on held-out test set. 457 backend tests passing, 193 frontend tests passing. Production-grade security throughout: opaque session tokens, SQL-level privacy, rate limiting per AI endpoint, content-type validation.",
     tech: ["Python", "FastAPI", "PyTorch", "Next.js", "TypeScript", "PostgreSQL", "Redis", "OpenCV", "FAISS", "Docker"],
-    repo: "https://github.com/lamii21/MEOWVERSE-AI-",
+    repo: "https://github.com/lamii21/meowverse-ai",
     demo: null,
     metrics: "87.5% top-1 accuracy · 457 backend tests · Grad-CAM explainability",
     problem:

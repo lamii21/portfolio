@@ -27,14 +27,14 @@ const REPOS = [
     name: "MeowVerse AI",
     description: "Explainable vision platform. FAISS similarity search, Grad-CAM from scratch. 650 tests.",
     stack: ["Next.js", "FastAPI", "PostgreSQL"],
-    href: "https://github.com/lamii21/MEOWVERSE-AI-",
+    href: "https://github.com/lamii21/meowverse-ai",
     highlight: false,
   },
   {
     name: "MindTrace",
     description: "Auditable AI decision twin. The LLM extracts and explains. It never decides.",
     stack: ["Python", "LLMs", "Event sourcing"],
-    href: "https://github.com/lamii21/Mindtrace---AI-Decision-Twin",
+    href: "https://github.com/lamii21/mindtrace-ai-decision-twin",
     highlight: false,
   },
   {
@@ -48,7 +48,7 @@ const REPOS = [
     name: "Big Data Multi-Tenant",
     description: "Bronze, Silver, Gold lakehouse. Kafka streaming into Spark and Delta Lake.",
     stack: ["Spark", "Kafka", "Delta Lake"],
-    href: "https://github.com/lamii21/Big-Data-multi-tenant-",
+    href: "https://github.com/lamii21/big-data-multi-tenant",
     highlight: false,
   },
   {
