@@ -19,54 +19,54 @@ import { spring } from "@/lib/motion";
 const TECH_CARDS = [
   {
     id: "react",
-    icon: "⚛",
-    label: "React",
-    sub: "v18",
+    icon: "CV",
+    label: "Computer vision",
+    sub: "PyTorch · OpenCV",
     style: { top: "1%",  left: "40%"  } as React.CSSProperties,
     float: { y: [0, -10, 0] as number[], dur: 4.5, delay: 0.0 },
     px: 0.0,  py: 0.55,
   },
   {
     id: "nextjs",
-    icon: "▲",
-    label: "Next.js",
-    sub: "v15",
+    icon: "8h",
+    label: "8 h → 4 min",
+    sub: "Yazaki Morocco",
     style: { top: "16%", right: "-3%" } as React.CSSProperties,
     float: { y: [0, -8,  0] as number[], dur: 5.0, delay: 0.8 },
     px: -0.5, py: 0.3,
   },
   {
     id: "typescript",
-    icon: "TS",
-    label: "TypeScript",
-    sub: "v5",
+    icon: "0",
+    label: "0 / 270 errors",
+    sub: "Steel defect test set",
     style: { top: "55%", right: "-5%" } as React.CSSProperties,
     float: { y: [0, -9,  0] as number[], dur: 4.8, delay: 1.5 },
     px: -0.5, py: -0.3,
   },
   {
     id: "django",
-    icon: "🌿",
-    label: "Django",
-    sub: "v5",
+    icon: "▲",
+    label: "Next.js · FastAPI",
+    sub: "Full-stack",
     style: { bottom: "1%", left: "38%" } as React.CSSProperties,
     float: { y: [0, -7,  0] as number[], dur: 4.2, delay: 2.2 },
     px: 0.0,  py: -0.55,
   },
   {
     id: "python",
-    icon: "🐍",
-    label: "Python",
-    sub: "3.12",
+    icon: "ms",
+    label: "26 ms / image",
+    sub: "On CPU",
     style: { top: "55%", left: "-5%"  } as React.CSSProperties,
     float: { y: [0, -11, 0] as number[], dur: 5.2, delay: 1.1 },
     px: 0.5,  py: -0.3,
   },
   {
     id: "sql",
-    icon: "🗄",
-    label: "SQL",
-    sub: "Postgres",
+    icon: "✓",
+    label: "650 tests",
+    sub: "MeowVerse AI",
     style: { top: "16%", left: "-3%"  } as React.CSSProperties,
     float: { y: [0, -8,  0] as number[], dur: 4.6, delay: 0.4 },
     px: 0.5,  py: 0.3,
@@ -578,7 +578,7 @@ function AvatarCore({ rotateX, rotateY, animated }: AvatarCoreProps) {
             className="text-[9px] uppercase tracking-[0.18em] font-medium whitespace-nowrap"
             style={{ color: "var(--txt-muted)" }}
           >
-            Available
+            Open to PFE
           </span>
         </div>
       </motion.div>
@@ -693,17 +693,17 @@ function FloatingCard({
     spring.float
   );
 
-  const isText = label === "TypeScript"; // renders "TS" text, not emoji
+  const isText = true; // short text glyphs, no emoji
 
   return (
     <motion.div
       className="absolute pointer-events-none hidden lg:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl"
       style={{
         ...style,
-        background: "var(--glass-bg)",
+        background: "color-mix(in srgb, var(--srf-1) 92%, transparent)",
         backdropFilter: "blur(14px)",
         WebkitBackdropFilter: "blur(14px)",
-        border: "1px solid var(--glass-brd)",
+        border: "1px solid var(--brd)",
         boxShadow: [
           "0 4px 24px rgba(0,0,0,0.09)",
           "0 1px 4px rgba(0,0,0,0.05)",
@@ -727,7 +727,7 @@ function FloatingCard({
         style={{
           background: "rgba(183,110,121,0.12)",
           color: "var(--acc)",
-          fontSize: isText ? "8px" : "13px",
+          fontSize: "10px",
           fontFamily: isText ? "var(--font-inter)" : "inherit",
           fontWeight: isText ? 700 : "normal",
           letterSpacing: isText ? "0.04em" : "normal",
@@ -740,13 +740,13 @@ function FloatingCard({
       <div className="flex flex-col gap-[3px]">
         <span
           className="font-medium whitespace-nowrap leading-none"
-          style={{ fontSize: "10px", color: "var(--txt)" }}
+          style={{ fontSize: "12px", color: "var(--txt)" }}
         >
           {label}
         </span>
         <span
           className="whitespace-nowrap leading-none"
-          style={{ fontSize: "9px", color: "var(--txt-subtle)" }}
+          style={{ fontSize: "10px", color: "var(--txt-muted)" }}
         >
           {sub}
         </span>

@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: "HandyMath",
     category: "Education · AI · Full-Stack",
     year: "2023",
-    featured: true,
+    featured: false,
     system:
       "A full-stack math education platform with computer vision OCR, automatic equation solving (SymPy), Three.js 3D visualization, and a Django REST backend. The student photographs a problem — the system reads it, solves it, and explains it.",
     seam:
@@ -362,10 +362,10 @@ export const projects: Project[] = [
     },
   },
 
-  // ── 2. Smart RH ──────────────────────────────────────────────────────────────
+  // ── 2. Annassim Smart RH ──────────────────────────────────────────────────────────────
   {
     id: "smart-rh",
-    title: "Smart RH",
+    title: "Annassim Smart RH",
     category: "SaaS · HR Management · AI",
     year: "2026",
     featured: false,
@@ -378,7 +378,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Spring Boot", "Java", "PostgreSQL", "AI", "Tailwind CSS"],
     repo: "https://github.com/lamii21/RH",
     demo: null,
-    metrics: "Final-year project · Multi-tenant SaaS · AI recruitment",
+    metrics: "End-of-year project (PFA) · Team of two · Multi-tenant SaaS",
     problem:
       "SMEs manage HR with disconnected tools — employee records in spreadsheets, recruitment in email, leave requests in WhatsApp. HR managers spend more time on data entry than on people. No single view of the workforce.",
     solution:
@@ -611,10 +611,10 @@ export const projects: Project[] = [
     },
   },
 
-  // ── 3. RecruteAI ────────────────────────────────────────────────────────────
+  // ── 3. RecrutAI ────────────────────────────────────────────────────────────
   {
     id: "recrute-ai",
-    title: "RecruteAI",
+    title: "RecrutAI",
     category: "AI · Speech · NLP · Simulation",
     year: "2024",
     featured: false,
@@ -636,7 +636,7 @@ export const projects: Project[] = [
       "Question prompt → audio capture → speech-to-text transcription → NLP analysis → score + feedback",
     caseStudy: {
       context:
-        "Built RecruteAI as a Python-based vocal interview practice tool. The core challenge was building a pipeline that goes from a spoken answer to a meaningful evaluation — covering audio capture, speech-to-text transcription, and NLP-based scoring in one system. Practice sessions previously required a human interviewer; RecruteAI removes that dependency.",
+        "Built RecrutAI as a Python-based vocal interview practice tool. The core challenge was building a pipeline that goes from a spoken answer to a meaningful evaluation — covering audio capture, speech-to-text transcription, and NLP-based scoring in one system. Practice sessions previously required a human interviewer; RecrutAI removes that dependency.",
       objectives: [
         "Generate interview questions and pose them to the candidate",
         "Capture the candidate's spoken response as audio",
@@ -759,7 +759,7 @@ export const projects: Project[] = [
     title: "FlowForge ETL",
     category: "Data Engineering · Automation",
     year: "2025",
-    featured: false,
+    featured: true,
     system:
       "Built during my internship at Yazaki. Ingest, transform, expose. Raw BOM Excel files go in; clean, queryable output comes out of a FastAPI endpoint. A React dashboard visualizes the pipeline output. No manual steps in between.",
     seam:
@@ -768,10 +768,10 @@ export const projects: Project[] = [
       "Cut weekly BOM processing from 8 hours of manual Excel work to under 4 minutes of automated processing. FastAPI exposes the clean data; React visualizes it.",
     honest:
       "Version one broke on Excel formatting variants I hadn't seen in the test files. Defensive parsing is harder than happy-path parsing. Version two handled every production format variant without exception.",
-    tech: ["Python", "Pandas", "FastAPI", "React", "TypeScript", "openpyxl"],
+    tech: ["Python", "Pandas", "FastAPI", "React", "PostgreSQL", "openpyxl"],
     repo: "https://github.com/lamii21/FlowForge-ETL",
     demo: null,
-    metrics: "8 hours → 4 minutes · Yazaki internship",
+    metrics: "8 h → under 4 min · Yazaki Morocco internship",
     problem:
       "Industrial BOM files from manufacturing systems arrived as complex, inconsistently-formatted Excel exports. The team was spending approximately 8 hours per week on manual processing — copy-paste, reformatting, validation by hand.",
     solution:
@@ -982,10 +982,10 @@ export const projects: Project[] = [
     },
   },
 
-  // ── 6. HijabShop ────────────────────────────────────────────────────────────
+  // ── 6. HijabiShop ────────────────────────────────────────────────────────────
   {
     id: "hijabshop",
-    title: "HijabShop",
+    title: "HijabiShop",
     category: "E-Commerce · Full-Stack · AI",
     year: "2024",
     featured: false,
@@ -1909,13 +1909,13 @@ export const projects: Project[] = [
     },
   },
 
-  // ── 14. MEOWVERSE AI ─────────────────────────────────────────────────────────
+  // ── 14. MeowVerse AI ─────────────────────────────────────────────────────────
   {
     id: "meowverse",
-    title: "MEOWVERSE AI",
+    title: "MeowVerse AI",
     category: "AI · Computer Vision · Full-Stack",
     year: "2026",
-    featured: false,
+    featured: true,
     system:
       "A full-stack web application that analyzes cat photos using computer vision and generative AI. MobileNetV3-Small breed classifier, Grad-CAM explainability, FAISS visual similarity search, and an optional generative layer for stories and portraits — with every output labeled as real prediction, AI-generated, or demo fallback.",
     seam:
@@ -1925,7 +1925,7 @@ export const projects: Project[] = [
     tech: ["Python", "FastAPI", "PyTorch", "Next.js", "TypeScript", "PostgreSQL", "Redis", "OpenCV", "FAISS", "Docker"],
     repo: "https://github.com/lamii21/meowverse-ai",
     demo: null,
-    metrics: "87.5% top-1 accuracy · 457 backend tests · Grad-CAM explainability",
+    metrics: "650 automated tests · 87.5% top-1 · Grad-CAM from scratch",
     problem:
       "Most AI demo apps hide their failure modes — confident wrong predictions, opaque reasoning, hallucinated outputs presented as facts. A computer vision app that doesn't surface where it's uncertain and why it decided what it decided isn't demonstrating AI engineering, it's demonstrating a wrapper.",
     solution:
@@ -1934,7 +1934,7 @@ export const projects: Project[] = [
       "Upload → OpenCV preprocessing → MobileNetV3-Small (breed) + color segmentation + FAISS embedding → Grad-CAM → personality scoring (deterministic rules) → optional Claude/OpenAI generative layer → Next.js App Router",
     caseStudy: {
       context:
-        "Built MEOWVERSE AI as a project to demonstrate production-grade ML engineering — not just model accuracy, but the full stack: inference pipeline, explainability, security, test coverage, and honest labeling of AI outputs. The cat domain was chosen deliberately: it's narrow enough to fine-tune a classifier with real accuracy numbers, and the generative layer (stories, portraits) makes the honest-labeling constraint meaningful.",
+        "Built MeowVerse AI as a project to demonstrate production-grade ML engineering — not just model accuracy, but the full stack: inference pipeline, explainability, security, test coverage, and honest labeling of AI outputs. The cat domain was chosen deliberately: it's narrow enough to fine-tune a classifier with real accuracy numbers, and the generative layer (stories, portraits) makes the honest-labeling constraint meaningful.",
       objectives: [
         "Breed classification: MobileNetV3-Small fine-tuned on Oxford-IIIT Pet dataset",
         "Grad-CAM implemented from scratch — explainability, not just prediction",
@@ -2299,6 +2299,58 @@ export const projects: Project[] = [
       ],
     },
   },
+  // ── Industrial Vision AI ────────────────────────────────────────────────────
+  {
+    id: "industrial-vision-ai",
+    title: "Industrial Vision AI",
+    category: "AI · Computer Vision · Quality Inspection",
+    year: "2026",
+    featured: true,
+    system:
+      "Automatic classification of surface defects on steel sheets (NEU-CLS dataset). A custom CNN, ResNet50 and MobileNetV2 were compared under a frozen protocol; the selected model is served by a FastAPI backend with a React interface, Grad-CAM heatmaps and a real-time command-line mode for a production line.",
+    seam:
+      "The model only predicts: the conformity status of a part is assigned or validated by a quality operator. The interface always separates the model's prediction from the validated status, so the system can be audited and trusted on the shop floor.",
+    outcome:
+      "The deployed MobileNetV2 made 0 errors on the 270-image test set, used exactly once (95% interval on the error rate: 0 to 1.36%), and runs at 26 ms per image on CPU.",
+    honest:
+      "The model choice was fixed by a selection rule written before seeing the test results, and the test set was opened a single time. A perfect score on a clean dataset says more about the protocol than about every real factory: the next step is validation on images from a real line.",
+    tech: ["Python", "PyTorch", "OpenCV", "Grad-CAM", "FastAPI", "React", "TypeScript", "pytest"],
+    repo: "https://github.com/lamii21/Industrial-Vision-AI",
+    demo: null,
+    metrics: "0 errors on 270 test images · 26 ms per image on CPU · Grad-CAM",
+    problem:
+      "Visual inspection of steel surfaces is slow, tiring and inconsistent between operators. A model that only outputs a label, without showing where it looked, is hard to trust for a quality decision.",
+    solution:
+      "Leak-checked stratified split (70/15/15), three architectures compared with paired statistics, Grad-CAM explanations for every prediction, and an application that keeps the human operator as the final decision-maker.",
+    architecture:
+      "NEU-CLS images → anti-leak split checks → CNN / ResNet50 / MobileNetV2 training → frozen selection rule → shared predictor → FastAPI API + Grad-CAM → React interface · CLI watch mode for a production line",
+  },
+
+  // ── Big Data Multi-Tenant ──────────────────────────────────────────────────
+  {
+    id: "big-data-multi-tenant",
+    title: "Big Data Multi-Tenant",
+    category: "Data Engineering · Streaming · Lakehouse",
+    year: "2026",
+    featured: true,
+    system:
+      "A big data platform for a multi-tenant SaaS: order events stream through Kafka into a Spark 3.5 cluster and land in a MinIO data lake organised in Bronze, Silver and Gold layers with Delta Lake, then feed graph analysis with GraphX and GraphFrames.",
+    seam:
+      "Everything runs from one Docker Compose stack — Kafka in KRaft mode, a Spark master with two workers, MinIO, the History Server and JupyterLab — with the driver and executors on the same image so Python versions never drift.",
+    outcome:
+      "Both milestones delivered: RDDs, Spark SQL, Structured Streaming, a Spark–Kafka–Delta pipeline and graph analysis, documented in a full technical report.",
+    tech: ["Apache Spark", "Kafka", "Delta Lake", "MinIO", "GraphFrames", "Scala", "Python", "Docker"],
+    repo: "https://github.com/lamii21/big-data-multi-tenant",
+    demo: null,
+    metrics: "Kafka → Spark → Delta Lake · Bronze / Silver / Gold · GraphFrames",
+    problem:
+      "A SaaS serving many tenants generates a continuous flow of order events that must be cleaned, isolated per tenant and turned into analytics without losing data on restarts.",
+    solution:
+      "A medallion lakehouse: raw events in Bronze, cleaned and deduplicated data in Silver, business aggregates in Gold, with streaming checkpoints so the pipeline resumes exactly where it stopped.",
+    architecture:
+      "producer.py → Kafka (orders, 3 partitions) → Spark Structured Streaming → MinIO s3a://lake (bronze / silver / gold, Delta) → Spark SQL + GraphFrames → reports",
+  },
+
 ];
 
 /** Returns the project marked as featured. Falls back to first project. */
@@ -2306,3 +2358,20 @@ export const featuredProject = projects.find((p) => p.featured) ?? projects[0];
 
 /** Returns all projects except the featured one. */
 export const catalogProjects = projects.filter((p) => !p.featured);
+
+// ── Home page selections — order matches the CV and the GitHub profile ───────
+
+const FEATURED_ORDER = ["industrial-vision-ai", "meowverse", "flowforge-etl", "big-data-multi-tenant"];
+
+/** The four projects shown first, in the same order as the CV and GitHub README. */
+export const featuredProjects: Project[] = FEATURED_ORDER
+  .map((id) => projects.find((p) => p.id === id))
+  .filter((p): p is Project => Boolean(p));
+
+const MORE_ORDER = ["smart-rh", "orderhub", "mindtrace", "hijabshop", "handymath", "recrute-ai", "riad-lbanat", "novabank360", "kawaii-memory-game"];
+
+/** Everything else, most relevant first. */
+export const moreProjects: Project[] = [
+  ...MORE_ORDER.map((id) => projects.find((p) => p.id === id)).filter((p): p is Project => Boolean(p)),
+  ...projects.filter((p) => !FEATURED_ORDER.includes(p.id) && !MORE_ORDER.includes(p.id)),
+];

@@ -7,6 +7,8 @@ import { SectionLabel }   from "@/components/ui/SectionLabel";
 import { SplitText }      from "@/components/ui/SplitText";
 import { useParallax }    from "@/hooks/useParallax";
 import { siteConfig } from "@/data/site";
+import { availability } from "@/data/profile";
+import { Download } from "lucide-react";
 import {
   staggerContainer,
   staggerChild,
@@ -18,11 +20,12 @@ import {
 } from "@/lib/motion";
 
 const CURRENTLY = [
-  { label: "Status",      value: "DDSI · EMSI"                                  },
-  { label: "Class of",    value: siteConfig.yearOfGraduation                    },
-  { label: "Seeking",     value: "AI Software Engineer · Full-Stack · SWE"      },
-  { label: "Based",       value: siteConfig.location                            },
-  { label: "Open to",     value: "On-site · Remote · Hybrid"                   },
+  { label: "Looking for", value: "6-month PFE internship"                 },
+  { label: "Starting",    value: "February 1, 2027"                       },
+  { label: "Roles",       value: availability.roles.join(" · ")           },
+  { label: "Based",       value: siteConfig.location                      },
+  { label: "Work mode",   value: availability.workModes                   },
+  { label: "Phone",       value: siteConfig.phone                         },
 ] as const;
 
 export function Contact() {
@@ -136,10 +139,9 @@ export function Contact() {
               transition={{ duration: duration.slow, ease: ease.out }}
               viewport={viewport}
             >
-              If you're looking for an AI Software Engineer, Full-Stack Engineer, or SWE
-              — I'm available from 2027 and I respond to every message.
-              No cover letter needed. Tell me what you're building
-              and I'll tell you how I'd approach it.
+              Hiring a PFE intern for February 2027 as an AI Software Engineer,
+              Full-Stack Engineer or Software Engineer? Tell me what your team is building
+              and I&apos;ll tell you how I&apos;d approach it. I answer every message.
             </motion.p>
 
             {/* Email link — wipe reveal */}
@@ -196,6 +198,18 @@ export function Contact() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.5 }}
             >
+              <motion.div variants={staggerChild}>
+                <MagneticButton
+                  href={siteConfig.resumePath}
+                  primary
+                  download
+                  aria-label="Download Lamiae's resume (PDF)"
+                >
+                  <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+                  Download CV
+                </MagneticButton>
+              </motion.div>
+
               <motion.div variants={staggerChild}>
                 <MagneticButton
                   href={siteConfig.links.linkedin}
