@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { sections } from "@/data/profile";
 
@@ -22,6 +23,7 @@ export function StarMenu() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("hero");
   const [compact, setCompact] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const reduced = useReducedMotion();
   const firstLink = useRef<HTMLAnchorElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -41,6 +43,14 @@ export function StarMenu() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
+  }, []);
+
+  // Rendered into <body> through a portal: the page wrapper (template.tsx)
+  // keeps a transform/filter, which would otherwise stop position:fixed
+  // from sticking to the screen.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
   }, []);
 
   // Tighter constellation on small screens.
@@ -80,7 +90,9 @@ export function StarMenu() {
 
   const activeLabel = sections.find((s) => s.id === active)?.label ?? "Menu";
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <>
       {/* Soft veil behind the open menu */}
       <AnimatePresence>
@@ -257,6 +269,7 @@ export function StarMenu() {
           </svg>
         </button>
       </nav>
-    </>
+    </>,
+    document.body,
   );
 }
