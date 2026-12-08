@@ -9,7 +9,8 @@
  * 6. About          short story + how I work
  * 7. Skills         same groups as the CV
  * 8. Certifications
- * 9. Contact
+ * 9. Kind words   messages from professors & friends (moderated)
+ * 10. Contact
  *
  * Navigation: top bar + the floating star menu (StarMenu).
  * Every fact lives in src/data/profile.ts and src/data/projects.ts.
@@ -27,6 +28,7 @@ const MoreWork       = dynamic(() => import("@/components/home/MoreWork").then((
 const About          = dynamic(() => import("@/components/home/About").then((m) => m.About));
 const Skills         = dynamic(() => import("@/components/home/Skills").then((m) => m.Skills));
 const Certifications = dynamic(() => import("@/components/home/Certifications").then((m) => m.Certifications));
+const Messages       = dynamic(() => import("@/components/home/Messages").then((m) => m.Messages));
 const Contact        = dynamic(() => import("@/components/sections/Contact").then((m) => m.Contact));
 const Footer         = dynamic(() => import("@/components/sections/Footer").then((m) => m.Footer));
 
@@ -43,6 +45,7 @@ export default function Home() {
         <About />
         <Skills />
         <Certifications />
+        <Messages />
         <Contact />
         <Footer />
       </main>
