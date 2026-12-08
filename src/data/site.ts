@@ -11,12 +11,12 @@ export const siteConfig = {
   headline: "I build from both ends.",
   subHeadline: "The seams are where software breaks.",
   description:
-    "Software Engineering student at EMSI (Class of 2027), building AI-integrated products with React, Next.js, Django, Python, OpenCV, and SymPy. Five of ten shipped projects have a direct AI/ML component. Open to AI Software Engineer, Full-Stack, and Software Engineer roles. Based in Rabat, Morocco.",
+    "Fifth-year software engineering student at EMSI Rabat building AI-integrated products end to end: computer vision, explainable AI and data pipelines. Available for a 6-month PFE internship from February 1, 2027 as an AI Software Engineer, Full-Stack Engineer or Software Engineer.",
   location: "Rabat, Morocco",
   school: "EMSI — École Marocaine des Sciences de l'Ingénieur",
   program: "DDSI — Développement Digital et Systèmes d'Informations",
   yearOfGraduation: "2027",
-  availableFrom: "2027",
+  availableFrom: "February 1, 2027",
 
   // ── URLs ────────────────────────────────────────────────────────────────────
   /** Update with deployed URL */
@@ -51,7 +51,11 @@ export const siteConfig = {
     "Computer Vision",
     "NLP Engineer",
     "OpenCV",
-    "SymPy",
+    "PyTorch",
+    "FastAPI",
+    "Apache Spark",
+    "PFE internship",
+    "Stage PFE",
     "Junior AI Engineer",
     "Junior Software Engineer",
     "Morocco",
@@ -64,8 +68,9 @@ export const siteConfig = {
 // ── Navigation ───────────────────────────────────────────────────────────────
 
 export const navItems = [
-  { label: "Work",     href: "#work"     },
-  { label: "About",    href: "#story"    },
-  { label: "Approach", href: "#approach" },
-  { label: "Contact",  href: "#contact"  },
+  { label: "Work",           href: "#work"           },
+  { label: "Experience",     href: "#experience"     },
+  { label: "About",          href: "#story"          },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact",        href: "#contact"        },
 ] as const;

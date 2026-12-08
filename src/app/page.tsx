@@ -1,77 +1,52 @@
 /**
- * Page composition — narrative blueprint:
+ * Home — built to be read by a recruiter in under a minute.
  *
- * Act I   — Identity      Who is she? (Hero, Story, Timeline)
- * Act II  — Method        How does she work? (Approach, HowIThink, DesignProcess)
- * Act III — Proof         What has she built? (Projects, Labs, OpenSource, Achievements)
- * Act IV  — Depth         How deep does the stack go? (TechStack, AISection, AIPlayground)
- * Act V   — Credentials   What does she know and hold? (Certifications)
- * Act VI  — Now           Where is she now? (CurrentFocus, Contact)
+ * 1. Hero           who, what, available when (+ CV)
+ * 2. Impact         four numbers — same as CV, GitHub README and LinkedIn
+ * 3. Selected work  the four projects from the CV, in the same order
+ * 4. Experience     Annassim2 · Yzy Digital · Yazaki Morocco
+ * 5. More projects  compact index of everything else
+ * 6. About          short story + how I work
+ * 7. Skills         same groups as the CV
+ * 8. Certifications
+ * 9. Contact
+ *
+ * Navigation: top bar + the floating star menu (StarMenu).
+ * Every fact lives in src/data/profile.ts and src/data/projects.ts.
  */
 
-// ── Critical-path imports (above the fold — must hydrate immediately) ─────────
-import dynamic             from "next/dynamic";
-import { Navbar }          from "@/components/Navbar";
-import { Hero }            from "@/components/sections/Hero";
+import dynamic from "next/dynamic";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { Impact } from "@/components/home/Impact";
+import { StarMenu } from "@/components/home/StarMenu";
 
-// ── Below-fold sections — code-split into separate lazy chunks ─────────────────
-// SSG pre-renders full HTML so ssr:true keeps content crawlable; the JS bundle
-// is deferred and only loaded when the browser reaches that section.
-const Story         = dynamic(() => import("@/components/sections/Story").then(m => m.Story));
-const Timeline      = dynamic(() => import("@/components/sections/Timeline").then(m => m.Timeline));
-const Approach      = dynamic(() => import("@/components/sections/Approach").then(m => m.Approach));
-const HowIThink     = dynamic(() => import("@/components/sections/HowIThink").then(m => m.HowIThink));
-const DesignProcess = dynamic(() => import("@/components/sections/DesignProcess").then(m => m.DesignProcess));
-const Projects      = dynamic(() => import("@/components/sections/Projects").then(m => m.Projects));
-const Labs          = dynamic(() => import("@/components/sections/Labs").then(m => m.Labs));
-const OpenSource    = dynamic(() => import("@/components/sections/OpenSource").then(m => m.OpenSource));
-const Achievements  = dynamic(() => import("@/components/sections/Achievements").then(m => m.Achievements));
-const TechStack     = dynamic(() => import("@/components/sections/TechStack").then(m => m.TechStack));
-// AISection contains Three.js (178 KB gz) — dynamic import keeps it out of the initial bundle
-const AISection     = dynamic(() => import("@/components/sections/AISection").then(m => m.AISection));
-const AIPlayground  = dynamic(() => import("@/components/sections/AIPlayground").then(m => m.AIPlayground));
-const Certifications = dynamic(() => import("@/components/sections/Certifications").then(m => m.Certifications));
-const CurrentFocus  = dynamic(() => import("@/components/sections/CurrentFocus").then(m => m.CurrentFocus));
-const Contact       = dynamic(() => import("@/components/sections/Contact").then(m => m.Contact));
-const Footer        = dynamic(() => import("@/components/sections/Footer").then(m => m.Footer));
+const SelectedWork   = dynamic(() => import("@/components/home/SelectedWork").then((m) => m.SelectedWork));
+const Experience     = dynamic(() => import("@/components/home/Experience").then((m) => m.Experience));
+const MoreWork       = dynamic(() => import("@/components/home/MoreWork").then((m) => m.MoreWork));
+const About          = dynamic(() => import("@/components/home/About").then((m) => m.About));
+const Skills         = dynamic(() => import("@/components/home/Skills").then((m) => m.Skills));
+const Certifications = dynamic(() => import("@/components/home/Certifications").then((m) => m.Certifications));
+const Contact        = dynamic(() => import("@/components/sections/Contact").then((m) => m.Contact));
+const Footer         = dynamic(() => import("@/components/sections/Footer").then((m) => m.Footer));
 
 export default function Home() {
   return (
     <>
       <Navbar />
-
       <main id="main-content" className="flex min-h-screen flex-col overflow-x-hidden">
-
-        {/* ── Act I: Identity ──────────────────────────────────────────────── */}
         <Hero />
-        <Story />
-        <Timeline />
-
-        {/* ── Act II: Method ───────────────────────────────────────────────── */}
-        <Approach />
-        <HowIThink />
-        <DesignProcess />
-
-        {/* ── Act III: Proof ───────────────────────────────────────────────── */}
-        <Projects />
-        <Labs />
-        <OpenSource />
-        <Achievements />
-
-        {/* ── Act IV: Depth ────────────────────────────────────────────────── */}
-        <TechStack />
-        <AISection />
-        <AIPlayground />
-
-        {/* ── Act V: Credentials ───────────────────────────────────────────── */}
+        <Impact />
+        <SelectedWork />
+        <Experience />
+        <MoreWork />
+        <About />
+        <Skills />
         <Certifications />
-
-        {/* ── Act VI: Now ──────────────────────────────────────────────────── */}
-        <CurrentFocus />
         <Contact />
         <Footer />
-
       </main>
+      <StarMenu />
     </>
   );
 }

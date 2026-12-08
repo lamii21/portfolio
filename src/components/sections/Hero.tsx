@@ -7,8 +7,9 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { ScrambleIn } from "@/components/ScrambleIn";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { siteConfig } from "@/data/site";
+import { availability, pitch, experience } from "@/data/profile";
 
-const TECH = ["Python", "OpenCV", "SymPy", "React", "Django", "TypeScript"];
+const COMPANIES = experience.map((e) => e.company).reverse();
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -167,7 +168,7 @@ export function Hero() {
                 className="text-[10px] uppercase tracking-[0.22em] font-medium"
                 style={{ color: "var(--txt-subtle)" }}
               >
-                Open to work · {siteConfig.location}
+                Open to a {availability.short} · {siteConfig.location}
               </span>
             </div>
 
@@ -233,13 +234,13 @@ export function Hero() {
 
             {/* Sub-thesis */}
             <p
-              className="h-thesis font-serif italic leading-snug"
+              className="h-thesis font-serif italic leading-snug max-w-[34rem]"
               style={{
                 fontSize: "clamp(1rem, 1.7vw, 1.25rem)",
                 color: "var(--txt-muted)",
               }}
             >
-              Schema, API, model, interface — I built every layer. Ten projects. Solo.
+              {pitch.summary}
             </p>
 
             {/* Identity context */}
@@ -247,7 +248,7 @@ export function Hero() {
               className="h-identity text-[var(--text-overline)] uppercase tracking-[0.2em] font-medium"
               style={{ color: "var(--txt-subtle)" }}
             >
-              {siteConfig.role} · EMSI · Class of {siteConfig.yearOfGraduation}
+              {pitch.eyebrow}
             </p>
 
             {/* CTA cluster */}
@@ -257,11 +258,8 @@ export function Hero() {
                 primary
                 aria-label="Get in touch with Lamiae"
               >
-                Say Hello
+                Say hello
                 <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-              </MagneticButton>
-              <MagneticButton href="#work" aria-label="View selected work">
-                View My Work
               </MagneticButton>
               <MagneticButton
                 href={siteConfig.resumePath}
@@ -271,25 +269,29 @@ export function Hero() {
                 download
               >
                 <Download size={14} strokeWidth={1.75} aria-hidden="true" />
-                CV
+                Download CV
+              </MagneticButton>
+              <MagneticButton href="#work" aria-label="View selected work">
+                Selected work
               </MagneticButton>
             </div>
 
-            {/* Tech stack pill badges */}
-            <div className="h-chips flex flex-wrap gap-2">
-              {TECH.map((t) => (
-                <span
-                  key={t}
-                  className="text-[10px] uppercase tracking-[0.13em] font-medium px-3 py-[5px] rounded-full border"
-                  style={{
-                    color: "var(--txt-subtle)",
-                    borderColor: "var(--brd)",
-                    background: "var(--srf-1)",
-                  }}
-                >
-                  {t}
-                </span>
-              ))}
+            {/* Social proof — where the work was done */}
+            <div className="h-chips flex flex-col gap-2.5">
+              <span
+                className="text-[10px] uppercase tracking-[0.22em] font-medium"
+                style={{ color: "var(--txt-subtle)" }}
+              >
+                Experience at
+              </span>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {COMPANIES.map((c, i) => (
+                  <li key={c} className="flex items-center gap-5">
+                    {i > 0 && <span aria-hidden="true" className="text-accent text-xs">✦</span>}
+                    <span className="font-serif text-[1.05rem] text-foreground">{c}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
           </div>
