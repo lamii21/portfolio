@@ -2351,6 +2351,91 @@ export const projects: Project[] = [
       "producer.py → Kafka (orders, 3 partitions) → Spark Structured Streaming → MinIO s3a://lake (bronze / silver / gold, Delta) → Spark SQL + GraphFrames → reports",
   },
 
+  // ── TbibLmakina ────────────────────────────────────────────────────────────
+  {
+    id: "tbiblmakina",
+    title: "TbibLmakina",
+    category: "Full-Stack · Offline-First Mobile · Industrial Maintenance · AI",
+    year: "2026",
+    featured: false,
+    system:
+      "A maintenance management system (CMMS / GMAO) for Moroccan industrial SMEs — \"tbib lmakina\" means \"the machine's doctor\" in Darija. Operators report a breakdown by scanning a QR code and typing a PIN, managers turn requests into work orders, technicians execute them on an Android app that works with no network, and preventive work orders are generated automatically from calendars and IoT meter readings.",
+    seam:
+      "One Spring Boot API is the only door to a single PostgreSQL database, shared by a React back office, an operator portal, a workshop TV screen and a Flutter app. The phone keeps an encrypted local copy and an ordered queue of operations; every write carries an ID created on the device, so a replay never creates a duplicate and the server stays the single source of truth.",
+    outcome:
+      "Final-year project built in a team of two over 10 phases: 957 automated tests passing locally (413 API integration tests on a real PostgreSQL), and the specification's acceptance criterion — two phones offline, 20 interleaved operations, zero data lost, exactly one conflict — automated as an integration test.",
+    honest:
+      "Field acceptance on two physical phones over 4G and a 50-user load test are still open, and the failure-risk model is trained on simulated data (Weibull failures): its AUC of 0.835 ranks machines well, but its average precision of 0.080 means it should prioritise inspections, not trigger interventions on its own.",
+    status: "in-progress",
+    tech: ["Spring Boot", "Java 21", "PostgreSQL", "pgvector", "React", "TypeScript", "Flutter", "SQLite", "FastAPI", "MQTT", "Docker"],
+    repo: null,
+    demo: null,
+    metrics: "957 tests · offline sync with 0 data loss · MTBF / MTTR checked to the cent",
+    problem:
+      "Most Moroccan industrial SMEs still run maintenance on paper and Excel: breakdowns are discovered late, there is no history per machine, spare parts run out or pile up, and nobody can compute availability or the real cost of a stoppage. Technicians often work where there is no network, so a web-only tool loses their input.",
+    solution:
+      "A full CMMS: equipment tree with QR labels, request → work order lifecycle as an explicit state machine with lockout/tagout checks, calendar and meter-based preventive plans, a stock ledger with weighted average cost, real-time dashboards (MTBF, MTTR, availability, Pareto, live downtime cost, workshop floor plan, Andon screen), an offline-first technician app with field-by-field conflict resolution, and an AI module (7-day failure-risk prediction with SHAP explanations, and a diagnostic copilot that cites past work orders).",
+    architecture:
+      "React back office · operator portal (QR + PIN) · Andon TV · Flutter app (SQLCipher + operation queue) → Spring Boot API (JWT, RBAC, state machine, STOMP WebSocket) → PostgreSQL 16 + pgvector (21 Flyway migrations) · MinIO for files · Mosquitto MQTT ← IoT simulator · FastAPI risk model + local LLM copilot",
+    caseStudy: {
+      context:
+        "Final-year engineering project (PFA, 5th year, EMSI Rabat), built with TEMMAR Inass. The brief was a CMMS for industrial SMEs with an offline mobile app; we extended it with a lockout/tagout safety check, a live cost-of-stoppage counter, a workshop floor plan, an IoT simulator and an AI module, all in French and Arabic (RTL).",
+      objectives: [
+        "Turn reactive, paper-based maintenance into a measured and planned process.",
+        "Let a technician finish a whole work order with no network, without ever losing an input.",
+        "Compute MTBF, MTTR and availability from exact timestamps, and prove the formulas against a hand-computed reference set.",
+        "Keep every critical business rule enforced by the database itself, not only by application code.",
+      ],
+      techChoices: [
+        { name: "UUID v7 identifiers", reason: "Created on the phone while offline, collision-free and time-ordered, so a replayed operation is recognised instead of duplicated." },
+        { name: "PostgreSQL constraints and partial unique indexes", reason: "A downtime cannot end before it starts, a request yields at most one work order, a preventive plan never has two open work orders, and stock can never go negative — even under concurrent writes." },
+        { name: "Stock as a ledger of movements", reason: "The quantity on hand is always the sum of receipts, issues, returns and adjustments, which gives a full audit trail and a cost per work order and per machine." },
+        { name: "Incremental sync with a trigger-maintained cursor", reason: "The cursor is the start of the oldest open transaction, so a long transaction that commits late is never missed; hard deletes leave tombstones." },
+        { name: "Flutter with an encrypted SQLite database", reason: "The UI only reads and writes locally; each input and its queued operation are written in the same transaction." },
+      ],
+      timeline: [
+        { milestone: "Foundations", duration: "Phases 0–2", description: "Monorepo, Docker Compose, CI, data model, JWT auth with 6 roles, equipment tree, documents and QR label sheets." },
+        { milestone: "Core CMMS", duration: "Phases 3–5", description: "Requests and work orders as a state machine, operator portal with PIN login, preventive plans with an MQTT IoT simulator, threshold alerts, stock and purchasing." },
+        { milestone: "Offline mobile", duration: "Phases 6–7", description: "Flutter technician app, operation queue, incremental sync, field-level merge and a manager page to resolve conflicts." },
+        { milestone: "Steering and AI", duration: "Phases 8–10", description: "KPI dashboards, floor plan, Andon screen, PDF/Excel exports, failure-risk model, diagnostic copilot, final documentation." },
+      ],
+      challenges: [
+        {
+          title: "\"The most advanced status wins\" is wrong when the office goes backwards.",
+          body: "If a manager reopens a finished work order and an offline phone later sends its old \"Done\", a naive rule silently undoes the manager's decision.",
+          solution: "The server compares against the version the phone had read before the input: a backwards move made after that version turns the phone's transition into a conflict that the manager resolves, and the technician's inputs are kept.",
+        },
+        {
+          title: "Parallel sending can reorder operations.",
+          body: "Sending queues in parallel made a part issue arrive after the work order was closed, so the server refused it.",
+          solution: "Two notions of group: the send group (everything about one work order, in order) and the blocking group (a refused part issue never blocks the report). Parallelism happens only across different work orders.",
+        },
+        {
+          title: "Phone clocks are often wrong.",
+          body: "Labour times and machine restart times come from the phone, so a skewed clock would distort MTTR and availability.",
+          solution: "The app measures its offset against the server's Date header and corrects timestamps before sending; the server also bounds them.",
+        },
+      ],
+      impact: [
+        { metric: "0 data lost", description: "Two phones offline, 20 interleaved operations replayed twice: every time entry and photo present, no duplicate, exactly one conflict." },
+        { metric: "957 tests", description: "249 API unit, 413 API integration (Testcontainers), 164 web, 20 end-to-end browser scenarios, 95 mobile, 1 Android emulator, 15 AI." },
+        { metric: "100 ops < 10 s", description: "Offline queue sent over a simulated 4G latency in under 10 seconds." },
+        { metric: "98.16 %", description: "Availability on the hand-computed reference set (5 failures, MTBF 141.35 h, MTTR 2.65 h), checked to the cent in tests." },
+      ],
+      learned: [
+        { title: "Offline-first is a data-model decision, not a feature.", body: "Client-generated IDs, versions, soft deletes and an append-only history had to be in the schema from the first migration; adding them later would have meant rewriting every table." },
+        { title: "Let the database refuse bad data.", body: "Check constraints and partial unique indexes caught race conditions that unit tests on the service layer never reproduced." },
+        { title: "Write down every non-obvious decision.", body: "22 architecture decision records made it possible to explain each trade-off, and to hand the project over between tools and teammates without losing context." },
+      ],
+      testing: {
+        strategy: "Integration tests on a real PostgreSQL in Docker for every business rule, end-to-end browser scenarios in French and Arabic, and a manual field checklist per phase.",
+        types: ["Unit", "Integration (Testcontainers)", "End-to-end (Playwright)", "Mobile widget and sync tests", "Android emulator", "AI model tests"],
+        tools: ["JUnit", "Testcontainers", "Vitest", "Playwright", "flutter_test", "pytest"],
+        notes: "Field acceptance on two physical phones over 4G is still to be done before the defence.",
+      },
+    },
+  },
+
 ];
 
 /** Returns the project marked as featured. Falls back to first project. */
@@ -2368,7 +2453,7 @@ export const featuredProjects: Project[] = FEATURED_ORDER
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is Project => Boolean(p));
 
-const MORE_ORDER = ["smart-rh", "orderhub", "mindtrace", "hijabshop", "handymath", "recrute-ai", "riad-lbanat", "novabank360", "kawaii-memory-game"];
+const MORE_ORDER = ["tbiblmakina", "smart-rh", "orderhub", "mindtrace", "hijabshop", "handymath", "recrute-ai", "riad-lbanat", "novabank360", "kawaii-memory-game"];
 
 /** Everything else, most relevant first. */
 export const moreProjects: Project[] = [
